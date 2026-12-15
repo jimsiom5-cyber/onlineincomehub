@@ -104,11 +104,13 @@ function draw(){
  item.innerHTML='<a class="open"><span class="logo"></span><span><b></b><small></small></span></a><button class="copy"><svg><use href="#copy"/></svg></button><a class="out"><svg><use href="#arrow"/></svg></a>';
  item.querySelector('b').textContent=name;
  item.querySelector('small').textContent=name==='Money SMS'?'Code SKK9RHON':type;
+ if(!['Freecash','CashInStyle','Bytelixir','EarnApp','Freedom24','Payeer','Bitget','TerraMine'].includes(name)){item.querySelector('small').title='From the community archive · check current availability';item.querySelector('small').textContent+=' · Archive'}
  const logo=item.querySelector('.logo');logo.textContent=name.slice(0,2).toUpperCase();logo.setAttribute('aria-hidden','true');
  const domain=domains[directory.findIndex(app=>app[0]===name)];
  const icon=new Image();icon.alt='';icon.referrerPolicy='no-referrer';
  localIcons.then(icons=>{
    const sources=[icons[domain],'https://www.google.com/s2/favicons?sz=64&domain='+domain,'https://icons.duckduckgo.com/ip3/'+domain+'.ico'].filter(Boolean);
+   icon.onload=()=>{if(icon.naturalWidth<=16)icon.style.padding='12px'};
    icon.onerror=()=>{if(sources.length)icon.src=sources.shift();else icon.remove()};
    logo.append(icon);icon.src=sources.shift()
  });
