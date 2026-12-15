@@ -22,8 +22,26 @@ main{padding-top:30px}.dashboard{display:grid;grid-template-columns:1.32fr 1fr;g
 @media(max-width:820px){nav{display:none}.dashboard{grid-template-columns:1fr}.hero{min-height:310px}.hero h1{font-size:42px}.hero p{max-width:58%}.bar{height:67px}main{padding-top:18px}.directory{padding-top:28px}}
 @media(max-width:635px){.grid{grid-template-columns:1fr;gap:10px}.brand{font-size:16px;gap:7px}.brand svg{width:31px;height:31px}.actions{gap:7px}.actions .btn{font-size:12px;padding:10px}.actions .btn svg{display:none}.hero{padding:25px 22px;min-height:308px}.hero h1{font-size:clamp(30px,8.5vw,39px)}.hero p{font-size:14px;max-width:72%;margin:12px 0 18px}.hero canvas{height:74%;width:115%;left:-15%}.panel{padding:18px}.panel h2{font-size:20px}.filters{gap:2px;justify-content:space-between}.filters button{padding:8px 10px;font-size:13px}.search,.search input{width:100%}.app{padding:13px}.app .open{gap:10px}.app small{font-size:12px}.app b{font-size:15px}.row{gap:8px}.bar{gap:5px}.actions .icon{width:32px;height:34px}.status{flex-wrap:wrap}.sum{padding:9px 0}.directory h2,#guides h2{font-size:24px}footer .row{gap:14px}}
 @media(max-width:375px){.brand{max-width:130px}.filters button{padding:8px 6px}.hero p{max-width:80%}.panel{padding:15px}.copy,.out{width:29px}.app{padding:12px 9px}}
+</style><style>
+:root{--bg:#e4f2e9;--line:#d3e2d9;--ridge:#7fbc9f;--forest:#488b74;--haze:#f3f9e9}
+:root.dark{--ridge:#25594c;--forest:#367561;--haze:#10342d}
+body{isolation:isolate}
+.scenery{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 63% 0%,var(--haze),transparent 65%),radial-gradient(color-mix(in srgb,var(--forest) 15%,transparent) 1px,transparent 1.2px) center/21px 21px,var(--bg)}
+.scenery svg{position:absolute;bottom:0;left:0;width:100%;height:85vh;opacity:.38;stroke:none!important}
+.app,.panel,details{box-shadow:0 3px 10px #07352207}
+.hero{align-self:start;width:100%}.panel{min-height:342px}
+header,footer{background:color-mix(in srgb,var(--card) 90%,var(--bg))}
+.filters button{color:var(--ink)}.filters [aria-pressed=true]{color:white}
+.logo{background:#edf4ee;color:#153729}.logo img{padding:5px}
+@media(max-width:820px){.panel{min-height:auto}.scenery svg{height:65vh;opacity:.3}}
+@media(max-width:635px){.hero canvas{width:103%;left:-3%;height:68%}.hero p{max-width:65%}}
 </style></head>
-<body id="home">
+<body id="home"><div class="scenery" aria-hidden="true">
+<svg viewBox="0 0 1440 760" preserveAspectRatio="none" shape-rendering="crispEdges">
+<defs><path id="pine" d="M0 0h8v14h6v12h6v12h-7v9h9v12h6v10h-8v8h8v12h7v10H8v18H0V99h-27V89h7V77h8v-8h-8V59h6V47h9v-9h-7V26h6V14h6Z"/></defs>
+<path fill="var(--ridge)" opacity=".55" d="M0 150h32v24h26v27h41v25h28v18h27v32h36v28h54v30h81v47h63v34h150v28h280v-22h137v-46h72v-51h88v-69h58v-37h32v-40h25v-27h34v-34h32V90h29V60h31V32h34v728H0Z"/>
+<path fill="var(--ridge)" d="M0 335h39v26h68v45h72v47h101v48h108v32h200v55h270v-38h165v-58h171v-60h92v-57h48v-58h53v-42h53v485H0Z"/>
+<g fill="var(--forest)" opacity=".7"><use href="#pine" transform="translate(24 394) scale(2.4)"/><use href="#pine" transform="translate(98 481) scale(1.9)"/><use href="#pine" transform="translate(150 533) scale(1.7)"/><use href="#pine" transform="translate(1415 336) scale(2.8)"/><use href="#pine" transform="translate(1342 455) scale(2)"/><use href="#pine" transform="translate(1292 530) scale(1.5)"/><path d="M0 604h70v30h84v25h151v48h161v53H0Zm1440-20h-73v48h-105v42h-130v51H890v35h550Z"/></g></svg></div>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4q0-2-2-2H5Q3 2 3 4v10q0 2 2 2"/></symbol>
@@ -63,6 +81,8 @@ main{padding-top:30px}.dashboard{display:grid;grid-template-columns:1.32fr 1fr;g
 <script>
 const $=id=>document.getElementById(id);
 const directory=[["Freecash","Offers & surveys","https://freecash.com/r/Ragemachine","Active"],["TerraMine","Mining game","https://terramine.app/join?ref=TM-T4BKN","Games"],["SimCash","SMS & bandwidth","https://simcash.io/?r=MPL22","Passive"],["Money SMS","Receive SMS","https://moneysmsapp.com/","Passive"],["Bytelixir","Bandwidth sharing","https://bytelixir.com/r/DG1UTF4JERYM","Passive"],["CashInStyle","Offers & surveys","https://cashinstyle.com/?ref=68759652hqa7ljop","Active"],["EarnApp","Bandwidth sharing","https://earnapp.com/i/jGIYrsLq","Passive"],["Honeygain","Bandwidth sharing","https://r.honeygain.me/DIMIT5A313","Passive"],["AttaPoll","Offers & surveys","https://attapoll.app/join/rtizo","Active"],["Freedom24","Broker","https://freedom24.com/invite_from/8007194","Tools"],["Bitget","Crypto exchange","https://www.bitget.com/referral/register?clacCode=4GY11WV0&from=%2Fevents%2Freferral-all-program&source=events&utmSource=PremierInviter","Tools"],["EarnLab Games","Games profile","https://earnlab.com/games/gapthus96","Games"],["EarnBitMoon","Faucet","https://earnbitmoon.club/?ref=1193586","Active"],["TimeBucks","Offers & surveys","https://timebucks.com/?refID=224877027","Active"],["Surveyeah","Offers & surveys","https://panel.surveyeah.com/el/p/4983627?s=share-link","Active"],["Earnably","Offers & surveys","https://earnably.com/join/3169154","Active"],["TapNoon","Offers & surveys","https://tapnoon.com/?referralCode=x0Viazx6zTk0aNGg","Active"],["RedMonkey","Offers & surveys","https://redmonkey.app/?referralCode=E6RaE_whPH","Active"],["SplitDrop","Offers & surveys","https://splitdrop.com/home.html?friend=66078","Active"],["Idle-Empire","Offers & surveys","https://www.idle-empire.com/?r=8mtkyx","Active"],["Gemsloot","Offers & surveys","https://gemsloot.com/?aff=gapthus96","Active"],["EarnLab","Offers & surveys","https://earnlab.com/r/gapthus96","Active"],["LuckyWatch.pro","Watch-to-earn","https://luckywatch.pro/u/0nsgb","Active"],["Pi Network","Tap-to-earn","https://minepi.com/Ragemachine","Passive"],["Grass","Web data sharing","https://app.grass.io/register?referralCode=exNdDjWAhY8Za3s","Passive"],["Ember","Tap-to-earn","https://emberfund.onelink.me/ljTI/l4g18zii?mining_referrer_id=MNG2OV76D8M","Passive"],["PacketStream","Bandwidth sharing","https://packetstream.io/?psr=6Uu7","Passive"],["TraffMonetizer","Bandwidth sharing","https://traffmonetizer.com/?aff=1727783","Passive"],["UpRock","Web3 bandwidth","https://link.uprock.com/i/d679d5af","Passive"],["Slice","Ad extension","https://addslice.com/?crew=YsbKgCJY","Passive"],["Earn.fm","Bandwidth sharing","https://earn.fm/ref/DIMI7WBD","Passive"],["LoadTeam","CPU sharing","https://www.loadteam.com/signup?referral=N9KAIKEPWU","Passive"],["Wipter","Bandwidth sharing","https://wipter.com/en/register?via=D39C552A31","Passive"],["StreamRecorder.io","Streaming rewards","https://streamrecorder.io/?r=35L97H","Passive"],["BrightVPN","VPN","https://brightvpn.com/?r=jGIYrsLq","Tools"],["Revolut","Banking · legacy invite","https://revolut.com/referral/?referral-code=dimitrm9hr!OCT1-25-AR-L2&geo-redirect","Tools"],["Payeer","Wallet","https://payeer.com/039136836","Tools"]];
+const domains=["freecash.com","terramine.app","simcash.io","moneysmsapp.com","bytelixir.com","cashinstyle.com","earnapp.com","honeygain.com","attapoll.com","freedom24.com","bitget.com","earnlab.com","earnbitmoon.club","timebucks.com","surveyeah.com","earnably.com","tapnoon.com","redmonkey.app","splitdrop.com","idle-empire.com","gemsloot.com","earnlab.com","luckywatch.pro","minepi.com","grass.io","emberfund.io","packetstream.io","traffmonetizer.com","uprock.com","addslice.com","earn.fm","loadteam.com","wipter.com","streamrecorder.io","brightvpn.com","revolut.com","payeer.com"];
+const localIcons=fetch('/app-icons/index.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
 const format=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD'});
 let selected='All',expanded=false,full=false,data,toastTimer;
 try{document.documentElement.classList.toggle('dark',localStorage.getItem('oih-theme')==='dark')}catch{}
@@ -85,8 +105,13 @@ function draw(){
  item.querySelector('b').textContent=name;
  item.querySelector('small').textContent=name==='Money SMS'?'Code SKK9RHON':type;
  const logo=item.querySelector('.logo');logo.textContent=name.slice(0,2).toUpperCase();logo.setAttribute('aria-hidden','true');
- const icon=new Image();icon.alt='';icon.loading='lazy';icon.referrerPolicy='no-referrer';icon.onload=()=>logo.append(icon);
- icon.src='https://www.google.com/s2/favicons?sz=64&domain='+new URL(url).hostname;
+ const domain=domains[directory.findIndex(app=>app[0]===name)];
+ const icon=new Image();icon.alt='';icon.referrerPolicy='no-referrer';
+ localIcons.then(icons=>{
+   const sources=[icons[domain],'https://www.google.com/s2/favicons?sz=64&domain='+domain,'https://icons.duckduckgo.com/ip3/'+domain+'.ico'].filter(Boolean);
+   icon.onerror=()=>{if(sources.length)icon.src=sources.shift();else icon.remove()};
+   logo.append(icon);icon.src=sources.shift()
+ });
  for(const link of item.querySelectorAll('a')){link.href=url;link.target='_blank';link.rel='sponsored noopener noreferrer';link.setAttribute('aria-label','Open '+name)}
  const copy=item.querySelector('button');copy.title='Copy '+name+(name==='Money SMS'?' code':' link');copy.setAttribute('aria-label',copy.title);
  copy.onclick=async()=>{const value=name==='Money SMS'?'SKK9RHON':url;try{await navigator.clipboard.writeText(value);notify(name+(name==='Money SMS'?' code copied':' link copied'))}catch{window.prompt('Copy this value',value)}};
