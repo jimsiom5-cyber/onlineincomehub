@@ -17,7 +17,7 @@ async function download(domain){
    if(bytes.length>600000||bytes.length<90)continue;
    const magic=bytes.toString('hex',0,4);
    if(!['89504e47','00000100','47494638','52494646'].includes(magic)&&!magic.startsWith('ffd8ff'))continue;
-   if(url.includes('google.com')&&magic==='89504e47'&&bytes.readUInt32BE(16)<24)continue;
+   if(url.includes('google.com')&&magic==='89504e47'&&bytes.readUInt32BE(16)<16)continue;
    return 'data:'+(magic==='00000100'?'image/x-icon':magic==='89504e47'?'image/png':magic==='47494638'?'image/gif':magic==='52494646'?'image/webp':'image/jpeg')+';base64,'+bytes.toString('base64')
   }catch{}
  }
